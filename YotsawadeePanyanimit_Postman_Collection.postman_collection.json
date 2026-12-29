@@ -1,0 +1,474 @@
+{
+  "info": {
+    "_postman_id": "f4f224d9-a1ab-48fe-963a-e1074380f616",
+    "name": "YotsawadeePanyanimit_Postman_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18378330",
+    "_collection_link": "https://go.postman.co/collection/18378330-f4f224d9-a1ab-48fe-963a-e1074380f616?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Pet by ID",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pet/{{petId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pet",
+            "{{petId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pet/{{petId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet",
+                "{{petId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 13:22:46 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"category\": {\n    \"id\": 1,\n    \"name\": \"Test User\"\n  },\n  \"name\": \"doggie\",\n  \"photoUrls\": [\n    \"https://example.com\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"Test User\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+        },
+        {
+          "name": "404",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pet/{{petId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pet",
+                "{{petId}}"
+              ]
+            }
+          },
+          "status": "",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "404"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 13:24:04 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 404,\n  \"type\": \"unknown\",\n  \"message\": \"java.lang.NumberFormatException: For input string: \\\"A\\\"\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET Store Order by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/store/order/{{orderId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "store",
+            "order",
+            "{{orderId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/store/order/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "store",
+                "order",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 13:17:43 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"petId\": 1,\n  \"quantity\": 10,\n  \"shipDate\": \"2026-01-01T00:00:00.000+00:00\",\n  \"status\": \"placed\",\n  \"complete\": true\n}"
+        },
+        {
+          "name": "404",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/store/order/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "store",
+                "order",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "status": "",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "404"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 13:25:45 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 1,\n  \"type\": \"error\",\n  \"message\": \"Order not found\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1001,\n  \"username\": \"qa_user\",\n  \"firstName\": \"QA\",\n  \"lastName\": \"User\",\n  \"email\": \"qa.user@example.com\",\n  \"password\": \"Password1234!\",\n  \"phone\": \"0821234567\",\n  \"userStatus\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/user",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1001,\n  \"username\": \"qa_user\",\n  \"firstName\": \"QA\",\n  \"lastName\": \"User\",\n  \"email\": \"qa.user@example.com\",\n  \"password\": \"Password1234!\",\n  \"phone\": \"0821234567\",\n  \"userStatus\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 13:33:29 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 200,\n  \"type\": \"unknown\",\n  \"message\": \"1001\"\n}"
+        },
+        {
+          "name": "400",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1001,\n  \"username\": \"qa_user\",\n  \"firstName\": \"QA\",\n  \"lastName\": \"User\",\n//   \"email\": \"qa.user@example.com\",\n  \"password\": \"Password1234!\",\n  \"phone\": \"0821234567\",\n  \"userStatus\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "user"
+              ]
+            }
+          },
+          "status": "",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "400"
+            },
+            {
+              "key": "date",
+              "value": "Tue, 29 Dec 2026 13:32:03 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET, POST, DELETE, PUT"
+            },
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, api_key, Authorization"
+            },
+            {
+              "key": "server",
+              "value": "Jetty(9.4.58.v20250814)"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 400,\n  \"type\": \"unknown\",\n  \"message\": \"bad input\"\n}"
+        }
+      ]
+    }
+  ]
+}
