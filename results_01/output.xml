@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.3 on win32)" generated="2026-12-29T18:50:42.432806" rpa="false" schemaversion="5">
+<suite id="s1" name="01 Add Todo" source="C:\Users\User\OneDrive\Documents\babypalm\Work\TTB test\YotsawadeePanyanimit\minimal-todo-tests\minimal-todo-tests\tests\01_add_todo.robot">
+<kw name="Start Session" owner="common" type="SETUP">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=Android</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>app=${APP}</arg>
+<arg>autoGrantPermissions=${True}</arg>
+<arg>appWaitActivity=*</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2026-12-29T18:50:42.711568" elapsed="2.674476"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:42.711200" elapsed="2.674940"/>
+</kw>
+<test id="s1-t1" name="TC001" line="9">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:50:45.386814" elapsed="0.213018"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:46.588457" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:45.599967" elapsed="0.988593"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:45.386619" elapsed="1.202023"/>
+</kw>
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:46.608056" level="INFO">Current page contains element 'id=toDoEmptyView'.</msg>
+<msg time="2026-12-29T18:50:46.608115" level="INFO">criteria is toDoEmptyView</msg>
+<arg>${EMPTY_VIEW}</arg>
+<doc>Verifies that the current page contains the element with the ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:46.588837" elapsed="0.019312"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T18:50:46.608438" elapsed="0.000252"/>
+</kw>
+<doc>Empty State On First Launch</doc>
+<status status="PASS" start="2026-12-29T18:50:45.386196" elapsed="1.222595"/>
+</test>
+<test id="s1-t2" name="TC002" line="13">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:50:46.609570" elapsed="0.262814"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:47.869116" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:46.872543" elapsed="0.996651"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:46.609408" elapsed="1.259863"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-29T18:50:47.869737" level="INFO">${TODO_TITLE} = Shopping</msg>
+<var>${TODO_TITLE}</var>
+<arg>Shopping</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-29T18:50:47.869472" elapsed="0.000292"/>
+</kw>
+<kw name="Add Todo" owner="common">
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:47.871102" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T18:50:47.943739" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:47.870584" elapsed="0.073234"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:48.768891" level="INFO">criteria is userToDoEditText
+criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:47.943949" elapsed="0.825021"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:47.870432" elapsed="0.898609"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:48.769516" level="INFO">Typing text 'Shopping' into text field 'id=userToDoEditText'</msg>
+<msg time="2026-12-29T18:50:48.805412" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${title}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:48.769123" elapsed="0.036433"/>
+</kw>
+<kw name="Save Todo" owner="common">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T18:50:48.806104" elapsed="0.219810"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T18:50:48.805892" elapsed="0.220101"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:49.026427" level="INFO">Clicking element 'id=makeToDoFloatingActionButton'.</msg>
+<msg time="2026-12-29T18:50:49.575912" level="INFO">criteria is makeToDoFloatingActionButton</msg>
+<arg>${FAB_SAVE}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:49.026086" elapsed="0.549944"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:48.805699" elapsed="0.770386"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Todo List Should Contain" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:49.597324" level="INFO">${titles} = []</msg>
+<var>${titles}</var>
+<status status="PASS" start="2026-12-29T18:50:49.576791" elapsed="0.020578"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<msg time="2026-12-29T18:50:49.597885" level="FAIL">[ ] does not contain value 'Shopping'.</msg>
+<arg>${titles}</arg>
+<arg>${title}</arg>
+<doc>Fails if the `value` is not found from `list`.</doc>
+<status status="FAIL" start="2026-12-29T18:50:49.597503" elapsed="0.012514">[ ] does not contain value 'Shopping'.</status>
+</kw>
+<arg>${title}</arg>
+<status status="FAIL" start="2026-12-29T18:50:49.576617" elapsed="0.033517">[ ] does not contain value 'Shopping'.</status>
+</kw>
+<kw name="Todo List Should Contain" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:50.649318" level="INFO">${titles} = ['Shopping']</msg>
+<var>${titles}</var>
+<status status="PASS" start="2026-12-29T18:50:50.610659" elapsed="0.038693"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${titles}</arg>
+<arg>${title}</arg>
+<doc>Fails if the `value` is not found from `list`.</doc>
+<status status="PASS" start="2026-12-29T18:50:50.649460" elapsed="0.000163"/>
+</kw>
+<arg>${title}</arg>
+<status status="PASS" start="2026-12-29T18:50:50.610438" elapsed="0.039230"/>
+</kw>
+<arg>${TIMEOUT}</arg>
+<arg>1s</arg>
+<arg>Todo List Should Contain</arg>
+<arg>${title}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-29T18:50:49.576191" elapsed="1.073499"/>
+</kw>
+<arg>${TODO_TITLE}</arg>
+<status status="PASS" start="2026-12-29T18:50:47.870003" elapsed="2.779713"/>
+</kw>
+<kw name="Todo Titles Should Be" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:50.689208" level="INFO">${actual} = ['Shopping']</msg>
+<var>${actual}</var>
+<status status="PASS" start="2026-12-29T18:50:50.650149" elapsed="0.039091"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-29T18:50:50.689372" elapsed="0.000174"/>
+</kw>
+<arg>${TODO_TITLE}</arg>
+<status status="PASS" start="2026-12-29T18:50:50.649930" elapsed="0.039660"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T18:50:50.689836" elapsed="0.000193"/>
+</kw>
+<doc>Add A Todo</doc>
+<status status="PASS" start="2026-12-29T18:50:46.609121" elapsed="4.080994"/>
+</test>
+<test id="s1-t3" name="TC003" line="19">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:50:50.690748" elapsed="0.287069"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:51.961445" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:50.978010" elapsed="0.983558"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:50.690616" elapsed="1.271051"/>
+</kw>
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:51.976812" level="INFO">${before} = []</msg>
+<var>${before}</var>
+<status status="PASS" start="2026-12-29T18:50:51.961900" elapsed="0.014945"/>
+</kw>
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:51.977607" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T18:50:52.049844" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:51.977260" elapsed="0.072666"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:52.909530" level="INFO">criteria is userToDoEditText
+criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:52.050037" elapsed="0.859548"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:51.977082" elapsed="0.932556"/>
+</kw>
+<kw name="Save Todo" owner="common">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T18:50:52.911138" elapsed="0.216343"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T18:50:52.910904" elapsed="0.216641"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:53.128072" level="INFO">Clicking element 'id=makeToDoFloatingActionButton'.</msg>
+<msg time="2026-12-29T18:50:53.981043" level="INFO">criteria is makeToDoFloatingActionButton</msg>
+<arg>${FAB_SAVE}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:53.127657" elapsed="0.853472"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:52.910638" elapsed="1.070567"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:54.001312" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:53.981416" elapsed="0.019969"/>
+</kw>
+<kw name="Todo Titles Should Be" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:54.017758" level="INFO">${actual} = []</msg>
+<var>${actual}</var>
+<status status="PASS" start="2026-12-29T18:50:54.001975" elapsed="0.015823"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-29T18:50:54.017977" elapsed="0.000228"/>
+</kw>
+<arg>@{before}</arg>
+<status status="PASS" start="2026-12-29T18:50:54.001631" elapsed="0.016636"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T18:50:54.018501" elapsed="0.000182"/>
+</kw>
+<doc>Empty Title Is Not Saved</doc>
+<status status="PASS" start="2026-12-29T18:50:50.690396" elapsed="3.328384"/>
+</test>
+<test id="s1-t4" name="TC004" line="27">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:50:54.019443" elapsed="0.320465"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:55.270986" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:54.340036" elapsed="0.931024"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:54.019300" elapsed="1.251833"/>
+</kw>
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:55.287306" level="INFO">${before} = []</msg>
+<var>${before}</var>
+<status status="PASS" start="2026-12-29T18:50:55.271376" elapsed="0.015971"/>
+</kw>
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:55.288095" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T18:50:55.351261" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:55.287774" elapsed="0.063571"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:56.165942" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:55.351505" elapsed="0.814506"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:55.287587" elapsed="0.878506"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:56.166694" level="INFO">Typing text 'Draft item' into text field 'id=userToDoEditText'</msg>
+<msg time="2026-12-29T18:50:56.199280" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>Draft item</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:56.166346" elapsed="0.032996"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T18:50:56.199796" elapsed="0.238529"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T18:50:56.199556" elapsed="0.238827"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:56.438977" level="INFO">Clicking element 'xpath=//*[@content-desc="นำทางขึ้น"]'.</msg>
+<msg time="2026-12-29T18:50:57.076448" level="INFO">xpath criteria: //*[@content-desc="นำทางขึ้น"]</msg>
+<arg>${CLOSE_BUTTON}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:56.438609" elapsed="0.637927"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:57.875273" level="INFO">criteria is toDoEmptyView
+criteria is toDoEmptyView</msg>
+<arg>${EMPTY_VIEW}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:57.076742" elapsed="0.798594"/>
+</kw>
+<kw name="Page Should Not Contain Text" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:57.915600" level="INFO">Current page does not contains text 'Draft item'.</msg>
+<arg>Draft item</arg>
+<doc>Verifies that the current page does not contain ``text``.</doc>
+<status status="PASS" start="2026-12-29T18:50:57.875696" elapsed="0.039962"/>
+</kw>
+<kw name="Todo Titles Should Be" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:50:57.928606" level="INFO">${actual} = []</msg>
+<var>${actual}</var>
+<status status="PASS" start="2026-12-29T18:50:57.916048" elapsed="0.012592"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-29T18:50:57.928777" elapsed="0.000170"/>
+</kw>
+<arg>@{before}</arg>
+<status status="PASS" start="2026-12-29T18:50:57.915862" elapsed="0.013128"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T18:50:57.929331" elapsed="0.000180"/>
+</kw>
+<doc>Close Discards New Todo</doc>
+<status status="PASS" start="2026-12-29T18:50:54.019066" elapsed="3.910665"/>
+</test>
+<test id="s1-t5" name="TC005" line="38">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:50:57.930406" elapsed="0.266135"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:59.212410" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:58.196675" elapsed="1.015861"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:57.930262" elapsed="1.282365"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-29T18:50:59.213415" level="INFO">${title} = Call @Bob #1 &amp; ทดสอบ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</msg>
+<var>${title}</var>
+<arg>"Call @Bob #1 &amp; ทดสอบ " + "x" * 100</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-29T18:50:59.213054" elapsed="0.000385"/>
+</kw>
+<kw name="Add Todo" owner="common">
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:50:59.214598" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T18:50:59.270127" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:50:59.214131" elapsed="0.056146"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:00.130978" level="INFO">criteria is userToDoEditText
+criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:50:59.270475" elapsed="0.860579"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:59.213941" elapsed="0.917242"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:00.131746" level="INFO">Typing text 'Call @Bob #1 &amp; ทดสอบ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' into text field 'id=userToDoEditText'</msg>
+<msg time="2026-12-29T18:51:00.159847" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${title}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:51:00.131292" elapsed="0.028649"/>
+</kw>
+<kw name="Save Todo" owner="common">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T18:51:00.160444" elapsed="0.218032"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T18:51:00.160252" elapsed="0.218281"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:00.379135" level="INFO">Clicking element 'id=makeToDoFloatingActionButton'.</msg>
+<msg time="2026-12-29T18:51:00.957631" level="INFO">criteria is makeToDoFloatingActionButton</msg>
+<arg>${FAB_SAVE}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:51:00.378638" elapsed="0.579076"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:51:00.160074" elapsed="0.797719"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Todo List Should Contain" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:51:01.751218" level="INFO">${titles} = ['Call @Bob #1 &amp; ทดสอบ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx']</msg>
+<var>${titles}</var>
+<status status="PASS" start="2026-12-29T18:51:00.958537" elapsed="0.792724"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${titles}</arg>
+<arg>${title}</arg>
+<doc>Fails if the `value` is not found from `list`.</doc>
+<status status="PASS" start="2026-12-29T18:51:01.751400" elapsed="0.000192"/>
+</kw>
+<arg>${title}</arg>
+<status status="PASS" start="2026-12-29T18:51:00.958335" elapsed="0.793302"/>
+</kw>
+<arg>${TIMEOUT}</arg>
+<arg>1s</arg>
+<arg>Todo List Should Contain</arg>
+<arg>${title}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-29T18:51:00.957935" elapsed="0.793726"/>
+</kw>
+<arg>${title}</arg>
+<status status="PASS" start="2026-12-29T18:50:59.213655" elapsed="2.538031"/>
+</kw>
+<kw name="Todo Titles Should Be" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:51:01.782644" level="INFO">${actual} = ['Call @Bob #1 &amp; ทดสอบ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx']</msg>
+<var>${actual}</var>
+<status status="PASS" start="2026-12-29T18:51:01.752144" elapsed="0.030535"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${actual}</arg>
+<arg>${expected}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-29T18:51:01.782810" elapsed="0.000170"/>
+</kw>
+<arg>${title}</arg>
+<status status="PASS" start="2026-12-29T18:51:01.751890" elapsed="0.031130"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T18:51:01.783227" elapsed="0.000173"/>
+</kw>
+<doc>Long And Special Character Title</doc>
+<status status="PASS" start="2026-12-29T18:50:57.930014" elapsed="3.853461"/>
+</test>
+<test id="s1-t6" name="TC006" line="43">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:51:01.784169" elapsed="0.303997"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:02.951571" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:51:02.088364" elapsed="0.863298"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:51:01.784008" elapsed="1.167745"/>
+</kw>
+<kw name="Add Todo" owner="common">
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:02.952885" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T18:51:03.010316" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:51:02.952554" elapsed="0.057857"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:03.827908" level="INFO">criteria is userToDoEditText
+criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:51:03.010518" elapsed="0.817464"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:51:02.952366" elapsed="0.875691"/>
+</kw>
+<kw name="Input Text" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:03.828637" level="INFO">Typing text 'Persist me' into text field 'id=userToDoEditText'</msg>
+<msg time="2026-12-29T18:51:03.860350" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${title}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:51:03.828157" elapsed="0.032259"/>
+</kw>
+<kw name="Save Todo" owner="common">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T18:51:03.860999" elapsed="0.221953"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T18:51:03.860784" elapsed="0.222246"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T18:51:04.083473" level="INFO">Clicking element 'id=makeToDoFloatingActionButton'.</msg>
+<msg time="2026-12-29T18:51:04.655701" level="INFO">criteria is makeToDoFloatingActionButton</msg>
+<arg>${FAB_SAVE}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T18:51:04.083123" elapsed="0.572654"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:51:03.860580" elapsed="0.795264"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Todo List Should Contain" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:51:04.754210" level="INFO">${titles} = []</msg>
+<var>${titles}</var>
+<status status="PASS" start="2026-12-29T18:51:04.656673" elapsed="0.097584"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<msg time="2026-12-29T18:51:04.754566" level="FAIL">[ ] does not contain value 'Persist me'.</msg>
+<arg>${titles}</arg>
+<arg>${title}</arg>
+<doc>Fails if the `value` is not found from `list`.</doc>
+<status status="FAIL" start="2026-12-29T18:51:04.754374" elapsed="0.000256">[ ] does not contain value 'Persist me'.</status>
+</kw>
+<arg>${title}</arg>
+<status status="FAIL" start="2026-12-29T18:51:04.656448" elapsed="0.098276">[ ] does not contain value 'Persist me'.</status>
+</kw>
+<kw name="Todo List Should Contain" owner="common">
+<kw name="Get Todo Titles" owner="gestures">
+<msg time="2026-12-29T18:51:05.791008" level="INFO">${titles} = ['Persist me']</msg>
+<var>${titles}</var>
+<status status="PASS" start="2026-12-29T18:51:05.755289" elapsed="0.035751"/>
+</kw>
+<kw name="List Should Contain Value" owner="Collections">
+<arg>${titles}</arg>
+<arg>${title}</arg>
+<doc>Fails if the `value` is not found from `list`.</doc>
+<status status="PASS" start="2026-12-29T18:51:05.791136" elapsed="0.000158"/>
+</kw>
+<arg>${title}</arg>
+<status status="PASS" start="2026-12-29T18:51:05.755012" elapsed="0.036322"/>
+</kw>
+<arg>${TIMEOUT}</arg>
+<arg>1s</arg>
+<arg>Todo List Should Contain</arg>
+<arg>${title}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-29T18:51:04.655993" elapsed="1.135364"/>
+</kw>
+<arg>Persist me</arg>
+<status status="PASS" start="2026-12-29T18:51:02.952108" elapsed="2.839275"/>
+</kw>
+<kw name="Press Keycode" owner="AppiumLibrary">
+<arg>3</arg>
+<doc>Sends a press of ``keycode`` to the device.</doc>
+<status status="PASS" start="2026-12-29T18:51:05.791556" elapsed="0.034488"/>
+</kw>
+<kw name="Restart App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T18:51:05.826353" elapsed="0.285427"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="AppiumLibrary">
+<arg>Persist me</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T18:51:06.112026" elapsed="0.965459"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T18:51:07.077760" elapsed="0.000184"/>
+</kw>
+<doc>Todos Persist After Restart</doc>
+<status status="PASS" start="2026-12-29T18:51:01.783753" elapsed="5.294286"/>
+</test>
+<kw name="Close All Applications" owner="AppiumLibrary" type="TEARDOWN">
+<doc>Closes all open applications.</doc>
+<status status="PASS" start="2026-12-29T18:51:07.078613" elapsed="0.342109"/>
+</kw>
+<status status="PASS" start="2026-12-29T18:50:42.434154" elapsed="24.986624"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="01 Add Todo" id="s1" pass="6" fail="0" skip="0">01 Add Todo</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

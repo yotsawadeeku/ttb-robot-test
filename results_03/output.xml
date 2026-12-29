@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.3 on win32)" generated="2026-12-29T19:12:00.753002" rpa="false" schemaversion="5">
+<suite id="s1" name="03 Reminder" source="C:\Users\User\OneDrive\Documents\babypalm\Work\TTB test\YotsawadeePanyanimit\minimal-todo-tests\minimal-todo-tests\tests\03_reminder.robot">
+<kw name="Start Session" owner="common" type="SETUP">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=Android</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>app=${APP}</arg>
+<arg>autoGrantPermissions=${True}</arg>
+<arg>appWaitActivity=*</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2026-12-29T19:12:01.075558" elapsed="2.623973"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:12:01.075170" elapsed="2.624458"/>
+</kw>
+<test id="s1-t1" name="TC011" line="9">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T19:12:03.700241" elapsed="0.262478"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:04.964494" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:03.962886" elapsed="1.001722"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:12:03.700056" elapsed="1.264619"/>
+</kw>
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:04.965511" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T19:12:05.856476" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:04.965186" elapsed="0.891375"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:05.872737" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:05.856733" elapsed="0.016066"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:12:04.964938" elapsed="0.907919"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T19:12:05.873354" elapsed="0.208260"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T19:12:05.873048" elapsed="0.208658"/>
+</kw>
+<kw name="Page Should Not Contain Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:06.104299" level="INFO">Current page does not contain element 'id=newTodoDateEditText'.</msg>
+<msg time="2026-12-29T19:12:06.104353" level="INFO">criteria is newTodoDateEditText</msg>
+<arg>${DATE_FIELD}</arg>
+<doc>Verifies that the current page does not contain the element with the ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:06.081911" elapsed="0.022472"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:06.104966" level="INFO">Clicking element 'id=toDoHasDateSwitchCompat'.</msg>
+<msg time="2026-12-29T19:12:06.696110" level="INFO">criteria is toDoHasDateSwitchCompat</msg>
+<arg>${REMINDER_SWITCH}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:06.104604" elapsed="0.591602"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:07.309879" level="INFO">criteria is newTodoDateEditText</msg>
+<arg>${DATE_FIELD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:06.696493" elapsed="0.613448"/>
+</kw>
+<kw name="Page Should Contain Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:07.330800" level="INFO">Current page contains element 'id=newTodoTimeEditText'.</msg>
+<msg time="2026-12-29T19:12:07.330851" level="INFO">criteria is newTodoTimeEditText</msg>
+<arg>${TIME_FIELD}</arg>
+<doc>Verifies that the current page contains the element with the ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:07.310165" elapsed="0.020715"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T19:12:07.331208" elapsed="0.000232"/>
+</kw>
+<doc>Reminder Switch Shows Date And Time</doc>
+<status status="PASS" start="2026-12-29T19:12:03.699682" elapsed="3.631901"/>
+</test>
+<test id="s1-t2" name="TC012" line="18">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T19:12:07.332360" elapsed="0.375576"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:08.648280" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:07.708129" elapsed="0.940232"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:12:07.332210" elapsed="1.316220"/>
+</kw>
+<kw name="Open New Todo Screen" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:08.649721" level="INFO">Clicking element 'id=addToDoItemFAB'.</msg>
+<msg time="2026-12-29T19:12:08.721928" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:08.648908" elapsed="0.073083"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:09.557602" level="INFO">criteria is userToDoEditText</msg>
+<arg>${TITLE_INPUT}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:08.722102" elapsed="0.835578"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:12:08.648730" elapsed="0.909018"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Hide Keyboard" owner="AppiumLibrary">
+<doc>Hides the software keyboard on the device if it is currently visible.</doc>
+<status status="PASS" start="2026-12-29T19:12:09.558372" elapsed="0.246043"/>
+</kw>
+<arg>Hide Keyboard</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-29T19:12:09.558010" elapsed="0.246476"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:09.805328" level="INFO">Clicking element 'id=toDoHasDateSwitchCompat'.</msg>
+<msg time="2026-12-29T19:12:10.377109" level="INFO">criteria is toDoHasDateSwitchCompat</msg>
+<arg>${REMINDER_SWITCH}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:09.804758" elapsed="0.572423"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:10.411852" level="INFO">criteria is newTodoDateEditText</msg>
+<arg>${DATE_FIELD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:10.377782" elapsed="0.034135"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:10.412528" level="INFO">Clicking element 'id=toDoHasDateSwitchCompat'.</msg>
+<msg time="2026-12-29T19:12:11.039641" level="INFO">criteria is toDoHasDateSwitchCompat</msg>
+<arg>${REMINDER_SWITCH}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:12:10.412146" elapsed="0.627571"/>
+</kw>
+<kw name="Wait Until Page Does Not Contain Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:12:12.197059" level="INFO">criteria is newTodoDateEditText
+criteria is newTodoDateEditText
+criteria is newTodoDateEditText</msg>
+<arg>${DATE_FIELD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` disappears from the current page.</doc>
+<status status="PASS" start="2026-12-29T19:12:11.039958" elapsed="1.157173"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T19:12:12.197567" elapsed="0.000192"/>
+</kw>
+<doc>Reminder Switch Off Hides Date And Time</doc>
+<status status="PASS" start="2026-12-29T19:12:07.331928" elapsed="4.865943"/>
+</test>
+<kw name="Close All Applications" owner="AppiumLibrary" type="TEARDOWN">
+<doc>Closes all open applications.</doc>
+<status status="PASS" start="2026-12-29T19:12:12.198438" elapsed="0.427535"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:12:00.755536" elapsed="11.870552"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="03 Reminder" id="s1" pass="2" fail="0" skip="0">03 Reminder</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

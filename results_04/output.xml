@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.3 on win32)" generated="2026-12-29T19:22:53.420833" rpa="false" schemaversion="5">
+<suite id="s1" name="04 Settings About" source="C:\Users\User\OneDrive\Documents\babypalm\Work\TTB test\YotsawadeePanyanimit\minimal-todo-tests\minimal-todo-tests\tests\04_settings_about.robot">
+<kw name="Start Session" owner="common" type="SETUP">
+<kw name="Open Application" owner="AppiumLibrary">
+<arg>${APPIUM_URL}</arg>
+<arg>platformName=Android</arg>
+<arg>automationName=UiAutomator2</arg>
+<arg>app=${APP}</arg>
+<arg>autoGrantPermissions=${True}</arg>
+<arg>appWaitActivity=*</arg>
+<doc>Opens a new application to the given Appium server.
+Capabilities of appium server, Android and iOS,
+Please check https://appium.io/docs/en/2.19/guides/caps/
+| *Option*            | *Man.* | *Description*     |
+| remote_url          | Yes    | Appium server url |
+| alias               | No     | alias             |</doc>
+<status status="PASS" start="2026-12-29T19:22:53.737138" elapsed="2.706260"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:22:53.736569" elapsed="2.706927"/>
+</kw>
+<test id="s1-t1" name="TC013" line="9">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T19:22:56.444135" elapsed="0.226131"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:22:57.737780" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:22:56.670430" elapsed="1.067458"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:22:56.443942" elapsed="1.294013"/>
+</kw>
+<kw name="Open Menu Item" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:22:57.739086" level="INFO">Clicking element 'xpath=//*[@content-desc="ตัวเลือกเพิ่มเติม"]'.</msg>
+<msg time="2026-12-29T19:22:57.875079" level="INFO">xpath criteria: //*[@content-desc="ตัวเลือกเพิ่มเติม"]</msg>
+<arg>${OVERFLOW}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:22:57.738586" elapsed="0.136632"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:22:58.759825" level="INFO">xpath criteria: //*[@text='Settings']
+xpath criteria: //*[@text='Settings']</msg>
+<arg>${item}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:22:57.875351" elapsed="0.884556"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:22:58.760379" level="INFO">Clicking element 'xpath=//*[@text='Settings']'.</msg>
+<msg time="2026-12-29T19:22:59.569992" level="INFO">xpath criteria: //*[@text='Settings']</msg>
+<arg>${item}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:22:58.760029" elapsed="0.810053"/>
+</kw>
+<arg>${MENU_SETTINGS}</arg>
+<status status="PASS" start="2026-12-29T19:22:57.738310" elapsed="1.831843"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:22:59.619717" level="INFO">xpath criteria: //*[@text='Night mode' or @text='Night Mode']</msg>
+<arg>${NIGHT_MODE}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:22:59.570368" elapsed="0.049410"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:22:59.620406" level="INFO">Clicking element 'xpath=//*[@text='Night mode' or @text='Night Mode']'.</msg>
+<msg time="2026-12-29T19:23:00.680415" level="INFO">xpath criteria: //*[@text='Night mode' or @text='Night Mode']</msg>
+<arg>${NIGHT_MODE}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:22:59.620051" elapsed="1.060460"/>
+</kw>
+<kw name="Restart App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T19:23:00.680735" elapsed="0.438499"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:02.091058" level="INFO">xpath criteria: //*[@content-desc="ตัวเลือกเพิ่มเติม"]</msg>
+<arg>${OVERFLOW}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:01.119498" elapsed="0.971624"/>
+</kw>
+<kw name="Open Menu Item" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:02.092071" level="INFO">Clicking element 'xpath=//*[@content-desc="ตัวเลือกเพิ่มเติม"]'.</msg>
+<msg time="2026-12-29T19:23:02.184585" level="INFO">xpath criteria: //*[@content-desc="ตัวเลือกเพิ่มเติม"]</msg>
+<arg>${OVERFLOW}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:23:02.091658" elapsed="0.093012"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:03.044144" level="INFO">xpath criteria: //*[@text='Settings']</msg>
+<arg>${item}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:02.184805" elapsed="0.859409"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:03.044888" level="INFO">Clicking element 'xpath=//*[@text='Settings']'.</msg>
+<msg time="2026-12-29T19:23:03.802438" level="INFO">xpath criteria: //*[@text='Settings']</msg>
+<arg>${item}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:23:03.044352" elapsed="0.758162"/>
+</kw>
+<arg>${MENU_SETTINGS}</arg>
+<status status="PASS" start="2026-12-29T19:23:02.091401" elapsed="1.711184"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:03.838981" level="INFO">xpath criteria: //android.widget.CheckBox</msg>
+<arg>${CHECKBOX}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:03.803723" elapsed="0.035344"/>
+</kw>
+<kw name="Element Attribute Should Match" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:03.893061" level="INFO">Element 'xpath=//android.widget.CheckBox' attribute 'checked' is 'true' </msg>
+<msg time="2026-12-29T19:23:03.893136" level="INFO">xpath criteria: //android.widget.CheckBox</msg>
+<arg>${CHECKBOX}</arg>
+<arg>checked</arg>
+<arg>true</arg>
+<doc>Verifies that an attribute of an element matches the expected criteria.</doc>
+<status status="PASS" start="2026-12-29T19:23:03.839334" elapsed="0.053844"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T19:23:03.893673" elapsed="0.000392"/>
+</kw>
+<doc>Night Mode Setting Persists</doc>
+<status status="PASS" start="2026-12-29T19:22:56.443559" elapsed="7.450629"/>
+</test>
+<test id="s1-t2" name="TC014" line="20">
+<kw name="Start Clean App" owner="common" type="SETUP">
+<kw name="Reset App" owner="gestures">
+<arg>${APP_ID}</arg>
+<status status="PASS" start="2026-12-29T19:23:03.895294" elapsed="0.367355"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:05.418716" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:04.262820" elapsed="1.156015"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:23:03.895055" elapsed="1.523871"/>
+</kw>
+<kw name="Open Menu Item" owner="common">
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:05.419861" level="INFO">Clicking element 'xpath=//*[@content-desc="ตัวเลือกเพิ่มเติม"]'.</msg>
+<msg time="2026-12-29T19:23:05.495512" level="INFO">xpath criteria: //*[@content-desc="ตัวเลือกเพิ่มเติม"]</msg>
+<arg>${OVERFLOW}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:23:05.419448" elapsed="0.076191"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:06.349733" level="INFO">xpath criteria: //*[@text='About']
+xpath criteria: //*[@text='About']</msg>
+<arg>${item}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:05.495768" elapsed="0.854060"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:06.350287" level="INFO">Clicking element 'xpath=//*[@text='About']'.</msg>
+<msg time="2026-12-29T19:23:07.170314" level="INFO">xpath criteria: //*[@text='About']</msg>
+<arg>${item}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:23:06.349939" elapsed="0.820450"/>
+</kw>
+<arg>${MENU_ABOUT}</arg>
+<status status="PASS" start="2026-12-29T19:23:05.419223" elapsed="1.751235"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:07.210710" level="INFO">xpath criteria: //*[@content-desc="นำทางขึ้น"]</msg>
+<arg>${CLOSE_BUTTON}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:07.170943" elapsed="0.039881"/>
+</kw>
+<kw name="Click Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:07.211409" level="INFO">Clicking element 'xpath=//*[@content-desc="นำทางขึ้น"]'.</msg>
+<msg time="2026-12-29T19:23:07.288073" level="INFO">xpath criteria: //*[@content-desc="นำทางขึ้น"]</msg>
+<arg>${CLOSE_BUTTON}</arg>
+<doc>Clicks the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-29T19:23:07.211048" elapsed="0.077169"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="AppiumLibrary">
+<msg time="2026-12-29T19:23:08.133052" level="INFO">criteria is addToDoItemFAB</msg>
+<arg>${FAB_ADD}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element specified by the ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-29T19:23:07.288459" elapsed="0.844746"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Capture Page Screenshot</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-12-29T19:23:08.133547" elapsed="0.000282"/>
+</kw>
+<doc>About Screen Opens And Returns</doc>
+<status status="PASS" start="2026-12-29T19:23:03.894643" elapsed="4.239318"/>
+</test>
+<kw name="Close All Applications" owner="AppiumLibrary" type="TEARDOWN">
+<doc>Closes all open applications.</doc>
+<status status="PASS" start="2026-12-29T19:23:08.134499" elapsed="0.348248"/>
+</kw>
+<status status="PASS" start="2026-12-29T19:22:53.421943" elapsed="15.060878"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="04 Settings About" id="s1" pass="2" fail="0" skip="0">04 Settings About</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
